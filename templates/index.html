@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block body %}
+{% if not plan %}
+  <div class="text-center py-5">
+    <h1 class="display-5">Clear your head.</h1>
+    <p class="lead text-muted">Unload everything on your mind. Get back the exact order to work in.</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('dump') }}">Start your weekly brain dump</a>
+  </div>
+{% else %}
+  <h1 class="h3 mb-1">This week</h1>
+  <p class="text-muted">{{ plan.summary }}</p>
+
+  {% if next_step %}
+  <div class="card border-primary mb-4">
+    <div class="card-body">
+      <h2 class="h6 text-primary text-uppercase">Do this next</h2>
+      <p class="h5 mb-1">{{ next_step.action }}</p>
+      <small class="text-muted">{{ next_step.item }} — {{ next_step.when }}</small>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-success">Everything in the plan is handled. 🎉 Time for a new dump?</div>
+  {% endif %}
+
+  <h2 class="h5">Start here</h2>
+  <ol class="mb-4">
+    {% for f in plan.top_focus %}<li>{{ f }}</li>{% endfor %}
+  </ol>
+
+  <a class="btn btn-outline-primary" href="{{ url_for('show_plan', plan_id=plan_row.id) }}">View full plan</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('dump') }}">New brain dump</a>
+{% endif %}
+{% endblock %}

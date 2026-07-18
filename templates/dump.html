@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}Brain Dump — NorthStarOS{% endblock %}
+{% block body %}
+<h1 class="h3">Weekly brain dump</h1>
+<p class="text-muted">Tasks, habits, projects, goals, decisions, ideas, worries — all of it. Don't organize, just unload.</p>
+
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+<form method="post" id="dump-form">
+  <textarea class="form-control mb-3" name="raw_text" rows="14"
+    placeholder="Everything on your mind...">{{ raw_text or '' }}</textarea>
+
+  {% if carryover %}
+  <div class="alert alert-info">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" name="include_carryover"
+             id="include_carryover" value="on">
+      <label class="form-check-label" for="include_carryover">
+        <strong>Also include my unfinished items from last time</strong>
+        <span class="text-muted">(leave unchecked for a fresh, unrelated dump)</span>
+      </label>
+    </div>
+    <ul class="mb-0 mt-2 text-muted small">{% for c in carryover %}<li>{{ c.text }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">
+    Prioritize my week
+  </button>
+  <span id="loading" class="ms-3 text-muted d-none">
+    <span class="spinner-border spinner-border-sm"></span>
+    GLM-5.2 is thinking — this takes ~60–90s...
+  </span>
+</form>
+
+<script>
+document.getElementById("dump-form").addEventListener("submit", () => {
+  document.getElementById("submit-btn").disabled = true;
+  document.getElementById("loading").classList.remove("d-none");
+});
+</script>
+{% endblock %}

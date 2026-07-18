@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}History — NorthStarOS{% endblock %}
+{% block body %}
+<h1 class="h3">Past weeks</h1>
+{% if not plans %}<p class="text-muted">No plans yet.</p>{% endif %}
+<div class="list-group">
+  {% for p in plans %}
+  <a class="list-group-item list-group-item-action" href="{{ url_for('show_plan', plan_id=p.id) }}">
+    <div class="d-flex justify-content-between">
+      <strong>{{ p.created_at }}</strong>
+    </div>
+    <div class="text-muted small">{{ p.summary }}</div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
